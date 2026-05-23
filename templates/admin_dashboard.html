@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard | AccuLedger</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        html, body{
+            max-width:100%;
+            overflow-x:hidden;
+        }
+        .card,
+        .page-title,
+        .page-sub{
+            word-wrap:break-word;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: "Segoe UI", Tahoma, sans-serif;
+        }
+
+        body {
+            margin: 0;
+          background:#f5f8ff;
+        }
+
+        /* ===== TOP NAVBAR ===== */
+        .topbar {
+            height: 64px;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 28px;
+            border-bottom: 1px solid #e5e7eb;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .brand {
+            font-size: 22px;
+            font-weight: 700;
+            color: #0d6efd;
+            letter-spacing: 0.5px;
+        }
+
+        .top-actions {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            font-size: 14px;
+        }
+
+        .top-actions span {
+            color: #495057;
+            font-weight: 600;
+        }
+
+        .top-actions a {
+            padding: 8px 14px;
+            background: #0d6efd;
+            color: white;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        .top-actions a:hover {
+            background: #0b5ed7;
+        }
+
+        /* ===== LAYOUT ===== */
+        .wrapper {
+            display: flex;
+            min-height: calc(100vh - 64px);
+        }
+
+        /* ===== SIDEBAR ===== */
+        .sidebar {
+            width: 250px;
+            background: linear-gradient(180deg, #0d6efd, #084298);
+            color: white;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .nav-links {
+            padding: 20px 0;
+            flex-grow: 1;
+        }
+
+        .nav-links a {
+            display: block;
+            padding: 14px 26px;
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            background: rgba(255,255,255,0.18);
+            padding-left: 32px;
+        }
+
+        .nav-links a.active {
+            background: rgba(255,255,255,0.25);
+            font-weight: 600;
+        }
+
+        /* ===== MAIN CONTENT ===== */
+        .main {
+            flex-grow: 1;
+            padding: 40px;
+            animation: fadeIn 0.4s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .page-title {
+            font-size: 26px;
+            margin-bottom: 6px;
+        }
+
+        .page-sub {
+            color: #6c757d;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        /* CARDS */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 28px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 14px;
+            padding: 32px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+            transition: all 0.25s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 18px 40px rgba(13,110,253,0.18);
+        }
+
+        .card h3 {
+            margin-top: 0;
+            color: #0d6efd;
+            font-size: 20px;
+        }
+
+        .card p {
+            color: #6c757d;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .card a {
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+        /* message */
+.msg {
+    position: relative;
+    padding:12px 40px 12px 14px;
+    border-radius:8px;
+    margin-bottom:15px;
+    font-weight:600;
+}
+
+.msg.error {background:#ffe5e5;color:#b02a37;}
+.msg.success {background:#e7f7ee;color:#0f5132;}
+
+.close-msg{
+    position:absolute;
+    right:12px;
+    top:8px;
+    cursor:pointer;
+    font-size:18px;
+    font-weight:bold;
+    opacity:0.6;
+}
+
+.close-msg:hover{
+    opacity:1;
+}
+
+        /* === MOBILE LAYOUT === */
+        @media(max-width:900px){
+
+        /* STACK LAYOUT */
+        .wrapper{
+            flex-direction:column;
+        }
+
+        /* SIDEBAR → TOP HORIZONTAL MENU */
+        .sidebar{
+            width:100%;
+            flex-direction:row;
+            overflow-x:hidden;
+            height:auto;
+            scrollbar-width:none;
+        }
+        .sidebar::-webkit-scrollbar{
+            display:none;
+        }
+        /* NAV LINKS CONTAINER */
+        .nav-links{
+            display:flex;
+            flex-direction:row;
+            padding:0;
+            width:100%;
+        }
+
+        /* LINKS */
+        .nav-links a{
+            flex:1;
+            text-align:center;
+            white-space:normal;
+            padding:16px 10px;
+            font-size:14px;
+            border-right:1px solid rgba(255,255,255,.2);
+        }
+
+        /* remove hover shift */
+        .nav-links a:hover{
+            padding-left:10px;
+        }
+
+        /* MAIN CONTENT */
+        .main{
+            padding:25px;
+        }
+
+        /* HIDE USERNAME (optional) */
+        .top-actions span{
+            font-size:12px;
+        }
+
+    }
+
+/* ===== SMALL PHONE ===== */
+@media(max-width:500px){
+
+.page-title{font-size:22px;}
+.card{padding:22px;}
+
+}
+.menu-toggle{
+    display:none;
+    font-size:22px;
+    background:none;
+    border:none;
+    cursor:pointer;
+    color:#0d6efd;
+}
+
+@media (max-width:900px){
+
+    .menu-toggle{
+        display:block;
+    }
+
+    .sidebar{
+        position:fixed;
+        left:-260px;
+        top:64px;
+        height:100%;
+        width:250px;
+        z-index:999;
+        transition:.3s;
+        flex-direction:column;
+    }
+
+    .sidebar.show{
+        left:0;
+    }
+
+    .nav-links{
+        display:block;
+    }
+
+    .nav-links a{
+        display:block;
+        text-align:left;
+        padding:14px 26px;
+        border:none;
+    }
+
+    .main{
+        padding:20px;
+    }
+}
+    </style>
+</head>
+
+<body>
+{% if messages %}
+    {% for message in messages %}
+        <div class="msg {{ message.tags }}">
+            {{ message }}
+            <span class="close-msg" onclick="this.parentElement.remove()">×</span>
+        </div>
+    {% endfor %}
+{% endif %}
+
+<!-- ===== TOP NAVBAR ===== -->
+<div class="topbar">
+    <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+    <div class="brand">AccuLedger</div>
+    
+    <div class="top-actions">
+        <span>{{ request.user.username }}</span>
+        <a href="{% url 'logout' %}">Logout</a>
+    </div>
+</div>
+
+<div class="wrapper">
+
+    <!-- ===== SIDEBAR ===== -->
+    <div class="sidebar">
+        <div class="nav-links">
+            <a href="{% url 'admin_dashboard' %}" class="active">Dashboard</a>
+            <a href="{% url 'admin_distributors' %}">Distributors</a>
+            <a href="{% url 'admin_companies' %}">Companies</a>
+            <a href="{% url 'admin_payment_terms' %}">Payment Terms</a>
+        </div>
+    </div>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <div class="main">
+        <h2 class="page-title">Admin Dashboard</h2>
+        <p class="page-sub">
+            Manage distributors, companies and payment terms
+        </p>
+
+        <div class="card-grid">
+            <div class="card">
+                <a href="{% url 'admin_distributors' %}">
+                    <h3>Distributors</h3>
+                    <p>
+                        Review distributor requests, approve or reject registrations,
+                        and manage active distributor contracts.
+                    </p>
+                </a>
+            </div>
+
+            <div class="card">
+                <a href="{% url 'admin_companies' %}">
+                    <h3>Companies</h3>
+                    <p>
+                        Review company registrations, approve companies,
+                        and manage company contracts.
+                    </p>
+                </a>
+            </div>
+
+            <div class="card">
+                <a href="{% url 'admin_payment_terms' %}">
+                    <h3>Payment Terms</h3>
+                    <p>
+                        Add, edit and manage payment terms used
+                        during registration and contracts.
+                    </p>
+                </a>
+            </div>
+        </div>
+    </div>
+
+</div>
+<script>
+function toggleSidebar(){
+    document.querySelector(".sidebar").classList.toggle("show");
+}
+
+document.addEventListener("click", function(e){
+    const sidebar = document.querySelector(".sidebar");
+    const btn = document.querySelector(".menu-toggle");
+
+    if(!sidebar.contains(e.target) && !btn.contains(e.target)){
+        sidebar.classList.remove("show");
+    }
+});
+</script>
+</body>
+</html>
+

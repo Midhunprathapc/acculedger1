@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Payment Terms | Admin</title>
+
+<style>
+:root {
+    --primary: #0d6efd;
+    --light-bg: #f4f8ff;
+    --card-bg: #ffffff;
+    --border: #e3e9f4;
+    --text-muted: #6c757d;
+}
+
+* {
+    box-sizing: border-box;
+    font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+body {
+    margin: 0;
+    background: #f5f8ff;
+    color: #212529;
+}
+
+/* ===== TOP NAVBAR ===== */
+.topbar {
+    height: 64px;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 28px;
+    border-bottom: 1px solid #e5e7eb;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.brand {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--primary);
+    letter-spacing: 0.5px;
+}
+
+.top-actions {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    font-size: 14px;
+}
+
+.top-actions span {
+    color: #495057;
+    font-weight: 600;
+}
+
+.top-actions a {
+    padding: 8px 14px;
+    background: var(--primary);
+    color: white;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.top-actions a:hover {
+    background: #0b5ed7;
+}
+
+/* ===== LAYOUT ===== */
+.wrapper {
+    display: flex;
+    min-height: calc(100vh - 64px);
+    flex-wrap: nowrap;
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar {
+    width: 250px;
+    background: linear-gradient(180deg, var(--primary), #084298);
+    color: white;
+    display: flex;
+    flex-direction: column;
+}
+
+.nav-links {
+    padding: 20px 0;
+    flex-grow: 1;
+}
+
+.nav-links a {
+    display: block;
+    padding: 14px 26px;
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.nav-links a:hover {
+    background: rgba(255,255,255,0.18);
+    padding-left: 32px;
+}
+
+.nav-links a.active {
+    background: rgba(255,255,255,0.25);
+    font-weight: 600;
+}
+
+/* ===== MAIN CONTENT ===== */
+.main {
+    flex-grow: 1;
+    padding: 40px;
+    animation: fadeIn 0.4s ease-in;
+    min-width: 0;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+h2 {
+    margin-bottom: 6px;
+    font-size: 26px;
+}
+
+.sub {
+    color: var(--text-muted);
+    margin-bottom: 35px;
+}
+
+/* ---------- CARDS ---------- */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    background: var(--card-bg);
+    padding: 28px;
+    border-radius: 14px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+    cursor: pointer;
+    transition: all 0.25s ease;
+    border: 1px solid var(--border);
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 40px rgba(13,110,253,0.18);
+}
+
+.card h3 {
+    margin: 0 0 6px;
+    color: var(--primary);
+}
+
+.card p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--text-muted);
+}
+
+/* ---------- SECTION CARDS ---------- */
+.section-card {
+    display: none;
+    background: var(--card-bg);
+    padding: 32px;
+    border-radius: 14px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+    margin-top: 35px;
+    border: 1px solid var(--border);
+}
+
+.section-card h3 {
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+/* ---------- FORM ---------- */
+label {
+    font-weight: 600;
+    margin-bottom: 6px;
+    display: block;
+}
+
+select, input {
+    width: 100%;
+    padding: 11px 12px;
+    margin-bottom: 18px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    font-size: 14px;
+}
+
+select:focus, input:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+button {
+    background: var(--primary);
+    color: white;
+    padding: 10px 22px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+button:hover {
+    background: #0b5ed7;
+}
+
+.cancel-link {
+    margin-left: 15px;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.cancel-link:hover {
+    color: var(--primary);
+}
+
+/* ---------- TABLE ---------- */
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+th, td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+    text-align: center;
+    font-size: 14px;
+}
+
+th {
+    background: #eef4ff;
+    font-weight: 700;
+    color: #0b5ed7;
+}
+
+tr:hover td {
+    background: #f8fbff;
+}
+
+.action a {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    margin: 0 4px;
+}
+
+.action a:first-child {
+    background: #e7f1ff;
+    color: var(--primary);
+}
+
+.action a:last-child {
+    background: #ffe7e7;
+    color: #dc3545;
+}
+/* ================= GLOBAL FIX ================= */
+html, body {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+/* message */
+.msg {
+    position: relative;
+    padding:12px 40px 12px 14px;
+    border-radius:8px;
+    margin-bottom:15px;
+    font-weight:600;
+}
+
+.msg.error {background:#ffe5e5;color:#b02a37;}
+.msg.success {background:#e7f7ee;color:#0f5132;}
+
+.close-msg{
+    position:absolute;
+    right:12px;
+    top:8px;
+    cursor:pointer;
+    font-size:18px;
+    font-weight:bold;
+    opacity:0.6;
+}
+
+.close-msg:hover{
+    opacity:1;
+}
+
+
+
+
+/* ================= SMALL PHONES ================= */
+@media (max-width: 500px) {
+
+    .brand {
+        font-size: 18px;
+    }
+
+    h2 {
+        font-size: 20px;
+    }
+
+    .card h3, .section-card h3 {
+        font-size: 16px;
+    }
+
+    select, input, button {
+        font-size: 13px;
+        padding: 10px;
+    }
+
+    .top-actions a {
+        padding: 6px 10px;
+        font-size: 12px;
+    }
+
+    table th, table td {
+        font-size: 12px;
+        padding: 8px 10px;
+    }
+
+    .action a {
+        padding: 4px 8px;
+        font-size: 11px;
+    }
+
+.table-wrapper table {
+    min-width: 500px; /* keeps table readable, allows horizontal scroll */
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+}
+.menu-toggle{
+    display:none;
+    font-size:22px;
+    background:none;
+    border:none;
+    cursor:pointer;
+    color:#0d6efd;
+}
+
+@media (max-width:900px){
+
+    .menu-toggle{
+        display:block;
+    }
+
+    .sidebar{
+        position:fixed;
+        left:-260px;
+        top:64px;
+        height:100%;
+        width:250px;
+        z-index:999;
+        transition:.3s;
+        flex-direction:column;
+    }
+
+    .sidebar.show{
+        left:0;
+    }
+
+    .nav-links{
+        display:block;
+    }
+
+    .nav-links a{
+        display:block;
+        text-align:left;
+        padding:14px 26px;
+        border:none;
+    }
+
+    .main{
+        padding:20px;
+    }
+}
+
+</style>
+</head>
+
+<body data-edit="{{ edit_term|yesno:'true,false' }}">
+
+<!-- ===== TOP NAVBAR ===== -->
+<div class="topbar">
+    <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+    <div class="brand">AccuLedger</div>
+    <div class="top-actions">
+        <span>{{ request.user.username }}</span>
+        <a href="{% url 'logout' %}">Logout</a>
+    </div>
+</div>
+
+<div class="wrapper">
+
+    <!-- ===== SIDEBAR ===== -->
+    <div class="sidebar">
+        <div class="nav-links">
+            <a href="{% url 'admin_dashboard' %}">Dashboard</a>
+            <a href="{% url 'admin_distributors' %}">Distributors</a>
+            <a href="{% url 'admin_companies' %}">Companies</a>
+            <a href="{% url 'admin_payment_terms' %}" class="active">Payment Terms</a>
+        </div>
+    </div>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <div class="main">
+        <h2>Payment Terms</h2>
+        <p class="sub">Add and manage payment terms</p>
+{% if messages %}
+    {% for message in messages %}
+        <div class="msg {{ message.tags }}">
+            {{ message }}
+            <span class="close-msg" onclick="this.parentElement.remove()">×</span>
+        </div>
+    {% endfor %}
+{% endif %}
+
+
+        
+        <!-- DASHBOARD CARDS -->
+        <div class="card-grid">
+            <div class="card" onclick="showAddForm()">
+                <h3>Add Payment Term</h3>
+                <p>Create a new payment term</p>
+            </div>
+
+            <div class="card" onclick="showTable()">
+                <h3>All Payment Terms</h3>
+                <p>View, edit or delete terms</p>
+            </div>
+        </div>
+
+        <!-- ADD / EDIT FORM -->
+        <div id="addForm" class="section-card">
+            <form method="post" action="{% url 'admin_payment_terms' %}">
+                {% csrf_token %}
+                <h3>Add Payment Term</h3>
+
+                <label>Term Type</label>
+<select name="term_type" required>
+    <option value="">Select</option>
+    <option value="month">Month</option>
+    <option value="year">Year</option>
+</select>
+
+
+                <label>Value</label>
+                <input type="number" name="value" min="1" required >
+
+                <button type="submit">Add</button>
+                
+            </form>
+        </div>
+<!-- EDIT FORM -->
+{% if edit_term %}
+<div id="editForm" class="section-card" style="display:block;">
+    <form method="post" action="{% url 'edit_payment_term' edit_term.id %}">
+        {% csrf_token %}
+        <h3>Edit Payment Term</h3>
+
+        <label>Term Type</label>
+        <select name="term_type" required>
+            <option value="">Select</option>
+            <option value="month" {% if edit_term.term_type|default:'' == "month" %}selected{% endif %}>Month</option>
+    <option value="year" {% if edit_term.term_type|default:'' == "year" %}selected{% endif %}>Year</option>
+        </select>
+
+        <label>Value</label>
+        <input type="number" name="value" min="1" required value="{{ edit_term.value }}">
+
+        <button type="submit">Update</button>
+        <a href="{% url 'admin_payment_terms' %}" class="cancel-link">Cancel</a>
+    </form>
+</div>
+{% endif %}
+        <!-- TABLE SECTION -->
+        <div id="tableSection" class="section-card">
+            <h3>All Payment Terms</h3>
+            <div class="table-wrapper">
+                <table>
+                    <tr>
+                        <th>Sl No</th>
+                        <th>Payment Term</th>
+                        <th>No of Days</th>
+                        <th>Action</th>
+                    </tr>
+                    {% for term in payment_terms %}
+                    <tr>
+                        <td>{{ forloop.counter }}</td>
+                        <td>{{ term.value }} {{ term.term_type|title }}</td>
+                        <td>{{ term.days }}</td>
+                        <td class="action">
+                            <a href="{% url 'edit_payment_term' term.id %}">Edit</a>
+                            <a href="{% url 'delete_payment_term' term.id %}" onclick="return confirm('Delete this payment term?')">Delete</a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="4">No payment terms found</td>
+                    </tr>
+                    {% endfor %}
+                </table>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+const addForm = document.getElementById("addForm");
+const editForm = document.getElementById("editForm");
+const tableSection = document.getElementById("tableSection");
+
+// Show Add Form
+function showAddForm() {
+    addForm.style.display = "block";
+    if(editForm) editForm.style.display = "none";
+    tableSection.style.display = "none";
+}
+
+// Show Table
+function showTable() {
+    addForm.style.display = "none";
+    if(editForm) editForm.style.display = "none";
+    tableSection.style.display = "block";
+}
+</script>
+<script>
+function toggleSidebar(){
+    document.querySelector(".sidebar").classList.toggle("show");
+}
+
+document.addEventListener("click", function(e){
+    const sidebar = document.querySelector(".sidebar");
+    const btn = document.querySelector(".menu-toggle");
+
+    if(!sidebar.contains(e.target) && !btn.contains(e.target)){
+        sidebar.classList.remove("show");
+    }
+});
+</script>
+
+
+
+</body>
+</html>

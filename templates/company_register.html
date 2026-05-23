@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Company Registration | AccuLedger</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+:root{
+--primary:#0d6efd;
+--primary-dark:#0b5ed7;
+--bg:#f4f7fb;
+--text:#1f2d3d;
+}
+
+/* BODY */
+body{
+ min-height:100vh;
+    padding-top:90px;
+    background:
+        linear-gradient(rgba(13,110,253,.85),rgba(13,110,253,.55)),
+        url("https://images.unsplash.com/photo-1554224155-6726b3ff858f");
+    background-size:cover;
+}
+/* ================= NAVBAR ================= */
+.navbar{
+    position:fixed;
+    top:0;
+    width:100%;
+    padding:18px 60px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:rgba(255,255,255,.9);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid #e6ecff;
+    z-index:100;
+}
+
+.navbar h2{
+    color:var(--primary);
+    font-weight:700;
+}
+
+.nav-links{
+    display:flex;
+    align-items:center;
+    gap:25px;
+}
+
+.navbar a{
+    text-decoration:none;
+    color:var(--text);
+    font-weight:600;
+}
+
+/* ================= DROPDOWN ================= */
+.register-dropdown{position:relative;}
+
+.register-menu{
+    position:absolute;
+    top:140%;
+    right:0;
+    background:#fff;
+    min-width:190px;
+    border-radius:12px;
+    box-shadow:0 20px 40px rgba(0,0,0,.15);
+    opacity:0;
+    transform:translateY(10px);
+    pointer-events:none;
+    transition:.25s;
+}
+
+.register-menu.show{
+    opacity:1;
+    transform:translateY(0);
+    pointer-events:auto;
+}
+
+.register-menu a{
+    display:block;
+    padding:14px 16px;
+}
+
+.register-menu a:hover{
+    background:#eef4ff;
+    color:var(--primary);
+}
+/* BACKGROUND */
+.wrapper{
+min-height:100vh;
+/* background:
+linear-gradient(rgba(13,110,253,.85),rgba(13,110,253,.55)),
+url("https://images.unsplash.com/photo-1554224155-6726b3ff858f");
+background-size:cover; */
+background-position:center;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:20px;
+}
+
+/* HOME BUTTON */
+.home-link{
+position:fixed;
+top:20px;
+right:25px;
+z-index:9999;
+color:#fff;
+font-weight:600;
+text-decoration:none;
+background:rgba(0,0,0,.35);
+padding:10px 20px;
+border-radius:30px;
+backdrop-filter:blur(8px);
+transition:.25s;
+}
+.home-link:hover{
+background:rgba(0,0,0,.6);
+transform:translateY(-2px);
+}
+
+/* CARD */
+.form-card{
+width:100%;
+max-width:700px;
+border-radius:18px;
+border:none;
+box-shadow:0 30px 70px rgba(0,0,0,.18);
+overflow:hidden;
+}
+
+/* HEADER */
+.card-header{
+background:rgba(255,255,255,.96);
+text-align:center;
+padding:28px 20px;
+}
+.card-header h2{
+text-align:center;
+    color:var(--primary);
+    font-weight:800;
+    margin-bottom:8px;
+}
+.card-header p{
+margin:4px 0 0;
+opacity:.9;
+}
+
+/* BODY */
+.card-body{
+padding:35px;
+background:white;
+}
+
+/* TITLES */
+.section-title{
+font-weight:700;
+color:var(--primary);
+margin-top:30px;
+margin-bottom:20px;
+padding-bottom:6px;
+border-bottom:2px solid #e9eeff;
+}
+
+/* LABEL */
+label{
+font-weight:600;
+margin-bottom:6px;
+font-size:14px;
+}
+
+/* INPUTS */
+.form-control,.form-select{
+border-radius:10px;
+padding:12px 14px;
+border:1px solid #d6dbe6;
+transition:.25s;
+}
+.form-control:focus,.form-select:focus{
+border-color:var(--primary);
+box-shadow:0 0 0 3px rgba(13,110,253,.15);
+}
+
+/* VALIDATION TEXT */
+small{
+font-size:12px;
+font-weight:600;
+}
+
+/* MODULE BOX */
+.module-box{
+border:1px solid #e7ecf7;
+border-radius:14px;
+padding:16px;
+transition:.25s;
+background:white;
+}
+.module-box:hover{
+transform:translateY(-2px);
+box-shadow:0 12px 25px rgba(13,110,253,.12);
+border-color:#cfd9ff;
+}
+
+/* SELECT ALL TEXT */
+.select-all{
+color:#0d6efd;
+font-weight:600;
+}
+
+/* BUTTON */
+.submit-btn{
+padding:14px 34px;
+font-weight:700;
+border-radius:12px;
+font-size:16px;
+transition:.25s;
+}
+.submit-btn:hover{
+transform:translateY(-2px);
+box-shadow:0 10px 25px rgba(13,110,253,.25);
+}
+
+/* MOBILE */
+@media(max-width:768px){
+
+.card-body{
+padding:22px;
+}
+
+.section-title{
+font-size:18px;
+}
+
+.home-link{
+right:15px;
+top:15px;
+padding:8px 16px;
+font-size:14px;
+}
+
+}
+/* MOBILE + TABLET */
+@media (max-width:768px){
+
+    .navbar{
+        flex-direction:column;
+        align-items:center;
+        padding:15px;
+        gap:10px;
+    }
+
+    .nav-links{
+        width:100%;
+        justify-content:center;
+        flex-wrap:wrap;
+        gap:10px;
+    }
+
+    .nav-links a{
+        padding:8px 18px;
+        background:#eef3ff;
+        border-radius:8px;
+    }
+
+    /* CENTER DROPDOWN */
+    .register-menu{
+        right:50%;
+        transform:translateX(50%) translateY(10px);
+        transition:.3s ease;
+    }
+
+    .register-menu.show{
+        transform:translateX(50%) translateY(0);
+    }
+     body{
+        padding-top:130px;
+    }
+}
+</style>
+</head>
+
+<body>
+<!-- NAVBAR -->
+<div class="navbar">
+    <h2>AccuLedger</h2>
+
+    <div class="nav-links">
+        <a href="{% url 'landingpage' %}">Home</a>
+        <a href="{% url 'loginpage' %}">Login</a>
+
+        <div class="register-dropdown">
+            <a href="javascript:void(0)" id="registerBtn">Register ▾</a>
+            <div class="register-menu" id="registerMenu">
+                <a href="{% url 'distributor_register' %}">Distributor</a>
+                <a href="{% url 'company_register' %}">Company</a>
+                <a href="{% url 'staff_register' %}">Staff</a>
+            </div>
+        </div>
+    </div>
+</div>
+    <!-- <a href="{% url 'landingpage' %}" class="home-link">Home</a> -->
+
+    <div class="wrapper">
+
+        <div class="card form-card">
+            <div class="card-header">
+                <h2>AccuLedger</h2>
+                <p>Company Registration</p>
+            </div>
+
+            <div class="card-body">
+
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+            {% endfor %}
+
+            <form method="POST" enctype="multipart/form-data" id="multiForm">
+            {% csrf_token %}
+            <!-- STEP PROGRESS -->
+            <div class="progress mb-4" style="height:8px;">
+                <div id="progressBar" class="progress-bar bg-primary" style="width:50%"></div>
+            </div>
+
+            <div class="step" id="step1">
+                <!-- BASIC -->
+                <h5 class="section-title">Basic Details</h5>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label>First Name</label>
+                        <input type="text" name="first_name" class="form-control" required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label>Last Name</label>
+                        <input type="text" name="last_name" class="form-control" required>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label>Email</label>
+                        <input type="email" name="email" id="email" class="form-control" required>
+                        <small id="email-msg"></small>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label>Username</label>
+                        <input type="text" name="username" id="username" class="form-control" required>
+                        <small id="username-msg"></small>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label>Phone</label>
+                        <input type="text" name="phone" id="phone" class="form-control" required>
+                        <small id="phone-msg"></small>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <label>Password</label>
+                        <input type="password" name="password" id="password" class="form-control" required>
+                        <small id="password-msg"></small>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <label>Confirm Password</label>
+                        <input type="password" name="confirm_password" id="confirm_password" class="form-control" required>
+                        <small id="confirm-msg"></small>
+                    </div>
+                </div>
+
+                <!-- COMPANY -->
+                <h5 class="section-title">Company Details</h5>
+                <div class="mb-3">
+                    <label>Legal Service Name</label>
+                    <input type="text" name="legal_service_name" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label>Company Name</label>
+                    <input type="text" name="company_name" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label>Address</label>
+                    <textarea name="address" class="form-control" rows="2" required></textarea>
+                </div>
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <label>Pin Code</label>
+                        <input type="text" name="pincode" class="form-control" required>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label>State</label>
+                        <input type="text" name="state" class="form-control" required>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label>City</label>
+                        <input type="text" name="city" class="form-control" required>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label>Country</label>
+                    <input type="text" name="country" class="form-control" required>
+                </div>
+
+                <!-- DROPDOWNS -->
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label>Industry</label>
+                        <select name="industry" class="form-select" required>
+                            <option value="">-- Select --</option>
+                            <option value="consultants">Consultants</option>
+                            <option value="accounting">Accounting Services</option>
+                            <option value="it">Information Technology</option>
+                            <option value="manufacturing">Manufacturing</option>
+                            <option value="professional">Professional Services</option>
+                            <option value="restaurant">Restaurant</option>
+                            <option value="retail">Retail</option>
+                            <option value="financial">Financial Services</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label>Company Type</label>
+                        <select name="company_type" class="form-select" required>
+                            <option value="">-- Select --</option>
+                            <option value="private">Private Limited</option>
+                            <option value="public">Public Limited</option>
+                            <option value="joint">Joint Venture</option>
+                            <option value="partnership">Partnership</option>
+                            <option value="opc">One Person Company</option>
+                            <option value="branch">Branch Office</option>
+                            <option value="ngo">NGO</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- PAYMENT -->
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label>Payment Terms</label>
+                        <select name="payment_terms" class="form-select" required>
+                            <option value="">-- Select --</option>
+                            {% for term in payment_terms %}
+                            <option value="{{ term.id }}">{{ term.value }} {{ term.term_type }} ({{ term.days }} days)</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label>Payment Preference</label>
+                        <select name="payment_preference" class="form-select" required>
+                            <option value="cash">Cash</option>
+                            <option value="cheque">Cheque</option>
+                            <option value="card">Card</option>
+                            <option value="bank">Bank Transfer</option>
+                            <option value="paypal">PayPal</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label>Do you have an Accountant?</label>
+                    <select name="has_accountant" class="form-select">
+                        <option value="yes">Yes</option>
+                        <option value="no">No</option>
+                    </select>
+                </div>
+
+                <!-- MODE -->
+                <h5 class="section-title">Registration Mode</h5>
+                <div class="mb-3">
+                    <input type="radio" name="register_mode" value="self" checked onclick="toggleDistributor(false)"> By Self
+                    &nbsp;&nbsp;
+                    <input type="radio" name="register_mode" value="distributor" onclick="toggleDistributor(true)"> By Distributor
+                </div>
+
+                <div class="mb-3" id="distributorCodeBox" style="display:none;">
+                    <label>Distributor Code</label>
+                    <input type="text" name="distributor_code" id="distributorCode" class="form-control">
+                    <small id="distributor-msg"></small>
+                </div>
+
+                <div class="mb-3">
+                    <label>Attach File</label>
+                    <input type="file" name="document" class="form-control">
+                </div>
+                <!-- next button -->
+                <div class="text-end mt-4">
+                    <button type="button" class="btn btn-primary" onclick="nextStep()">Next →</button>
+                </div>
+             </div>
+
+            <div class="step d-none" id="step2">
+                <!-- MODULES -->
+                <h5 class="section-title">Modules & Permissions</h5>
+                <!-- SELECT ALL MODULES -->
+                <div class="mb-3">
+                    <div class="form-check">
+                        <input type="checkbox" id="selectAllModules" class="form-check-input" onclick="toggleAllModules(this)">
+                        <label class="form-check-label fw-bold text-primary">Select All </label>
+                    </div>
+                </div>
+                
+                <div class="row g-3">
+
+                {% for module in modules %}
+
+                    <div class="col-12">
+                        <div class="module-box">
+                            <div class="d-flex justify-content-between border-bottom pb-2 mb-3">
+
+                                <div class="form-check">
+                                    <input type="checkbox"
+                                        name="modules" value="{{ module.id }}"
+                                        class="form-check-input" id="module-{{ module.id }}"
+                                        onclick="toggleModule('{{ module.id }}')">
+                                    <label class="form-check-label fw-semibold">{{ module.name }}</label>
+                                </div>
+
+                            </div>
+
+                            <div id="subs-{{ module.id }}" style="display:none;">
+
+                                <div class="form-check mb-3">
+                                    <input type="checkbox"
+                                        class="form-check-input" id="select-all-{{ module.id }}"
+                                        onclick="toggleAllSubmodules('{{ module.id }}')" disabled>
+                                    <label class="form-check-label select-all">Select All Permissions</label>
+                                </div>
+
+                                <div class="row">
+                                    {% for sub in module.submodules.all %}
+                                    <div class="col-md-4 col-sm-6 mb-2">
+                                        <div class="form-check">
+                                            <input type="checkbox"
+                                                name="submodules_{{ module.id }}"
+                                                value="{{ sub.id }}" 
+                                                class="form-check-input submodule-{{ module.id }}" disabled>
+                                            <label class="form-check-label">{{ sub.name }}</label>
+                                        </div>
+                                    </div>
+                                    {% endfor %}
+                                </div>
+
+                            </div>
+
+                        </div>
+                    </div>
+                {% endfor %}
+                </div>
+
+
+<!-- <div class="text-end mt-4">
+<button type="submit" class="btn btn-primary submit-btn">
+Register Company
+</button> -->
+                <div class="d-flex justify-content-between mt-4">
+                    <button type="button" class="btn btn-outline-secondary" onclick="prevStep()">← Back</button>
+                    <button type="submit" class="btn btn-primary">Register Company</button>
+                </div>
+
+            </div>
+
+        </form>
+    </div>
+    </div>
+</div>
+
+<script>
+let step=1;
+
+function nextStep(){
+const current=document.querySelector("#step"+step);
+const inputs=current.querySelectorAll("input[required],select[required],textarea[required]");
+
+for(let i of inputs){
+if(!i.value){
+i.focus();
+i.reportValidity();
+return;
+}
+}
+
+current.classList.add("d-none");
+step++;
+document.querySelector("#step"+step).classList.remove("d-none");
+document.getElementById("progressBar").style.width="100%";
+}
+
+function prevStep(){
+document.querySelector("#step"+step).classList.add("d-none");
+step--;
+document.querySelector("#step"+step).classList.remove("d-none");
+document.getElementById("progressBar").style.width="50%";
+}
+</script>
+
+<script>
+function toggleDistributor(show){
+document.getElementById("distributorCodeBox").style.display=show?"block":"none";
+}
+function toggleModule(id){
+const main=document.getElementById("module-"+id);
+const box=document.getElementById("subs-"+id);
+const subs=document.querySelectorAll(".submodule-"+id);
+const all=document.getElementById("select-all-"+id);
+if(main.checked){
+box.style.display="block";
+subs.forEach(x=>x.disabled=false);
+all.disabled=false;
+}else{
+box.style.display="none";
+subs.forEach(x=>{x.checked=false;x.disabled=true});
+all.checked=false;
+all.disabled=true;
+}
+}
+function toggleAllSubmodules(id){
+const all=document.getElementById("select-all-"+id);
+document.querySelectorAll(".submodule-"+id)
+.forEach(x=>x.checked=all.checked);
+}
+</script>
+<script>
+function toggleAllModules(source){
+
+    const moduleCheckboxes = document.querySelectorAll('input[name="modules"]');
+
+    moduleCheckboxes.forEach(module => {
+
+        module.checked = source.checked;
+
+        const id = module.id.split("-")[1];
+        const subBox = document.getElementById("subs-"+id);
+        const subs = document.querySelectorAll(".submodule-"+id);
+        const selectAll = document.getElementById("select-all-"+id);
+
+        if(source.checked){
+            subBox.style.display="block";
+            subs.forEach(x=>{
+                x.disabled=false;
+                x.checked=true;
+            });
+            selectAll.disabled=false;
+            selectAll.checked=true;
+        }
+        else{
+            subBox.style.display="none";
+            subs.forEach(x=>{
+                x.checked=false;
+                x.disabled=true;
+            });
+            selectAll.checked=false;
+            selectAll.disabled=true;
+        }
+
+    });
+
+}
+</script>
+
+<script>
+const usernameInput = document.getElementById("username");
+const emailInput = document.getElementById("email");
+const phoneInput = document.getElementById("phone");
+const passwordInput = document.getElementById("password");
+const confirmInput = document.getElementById("confirm_password");
+
+
+/* ---------- USERNAME CHECK ---------- */
+usernameInput.addEventListener("input", function() {
+
+    const value = this.value.trim();
+    const msg = document.getElementById("username-msg");
+
+    if(value===""){
+        msg.innerHTML="";
+        return;
+    }
+
+    msg.innerHTML="Checking...";
+    msg.className="text-secondary";
+
+    fetch(`/ajax/check-username/?username=${value}`)
+    .then(res => res.json())
+    .then(data => {
+
+        if (data.exists) {
+            msg.innerHTML = "Username already exists";
+            msg.className = "text-danger";
+        } else {
+            msg.innerHTML = "Username available";
+            msg.className = "text-success";
+        }
+
+    });
+
+});
+
+
+/* ---------- EMAIL CHECK ---------- */
+emailInput.addEventListener("input", function () {
+
+    const email = this.value.trim();
+    const msg = document.getElementById("email-msg");
+
+    const pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (email === "") {
+        msg.innerHTML = "";
+        return;
+    }
+
+    if (!pattern.test(email)) {
+        msg.innerHTML = "Invalid email format";
+        msg.className = "text-danger";
+        return;
+    }
+
+    msg.innerHTML="Checking...";
+    msg.className="text-secondary";
+
+    fetch(`/ajax/check-email/?email=${email}`)
+        .then(res => res.json())
+        .then(data => {
+
+            if (data.exists) {
+                msg.innerHTML = "Email already registered";
+                msg.className = "text-danger";
+            } else {
+                msg.innerHTML = "Valid email";
+                msg.className = "text-success";
+            }
+
+        });
+
+});
+
+
+/* ---------- PHONE CHECK ---------- */
+phoneInput.addEventListener("input", function() {
+
+    const phone = this.value.trim();
+    const msg = document.getElementById("phone-msg");
+
+    if(phone===""){
+        msg.innerHTML="";
+        return;
+    }
+
+    if (!/^\d{10}$/.test(phone)) {
+        msg.innerHTML = "Phone must be 10 digits";
+        msg.className = "text-danger";
+        return;
+    }
+
+    msg.innerHTML="Checking...";
+    msg.className="text-secondary";
+
+    fetch(`/ajax/check-phone/?phone=${phone}`)
+    .then(res => res.json())
+    .then(data => {
+
+        if (data.exists) {
+            msg.innerHTML = "Phone already registered";
+            msg.className = "text-danger";
+        } else {
+            msg.innerHTML = "Valid phone";
+            msg.className = "text-success";
+        }
+
+    });
+
+});
+
+
+/* ---------- PASSWORD PATTERN ---------- */
+passwordInput.addEventListener("input", function() {
+
+    const msg = document.getElementById("password-msg");
+    const pattern = /^(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&]).{6,}$/;
+
+    if(this.value===""){
+        msg.innerHTML="";
+        return;
+    }
+
+    if (!pattern.test(this.value)) {
+        msg.innerHTML = "Min 6 chars, 1 uppercase, 1 number, 1 symbol";
+        msg.className = "text-danger";
+    } else {
+        msg.innerHTML = "Strong password";
+        msg.className = "text-success";
+    }
+
+});
+
+
+/* ---------- CONFIRM PASSWORD ---------- */
+confirmInput.addEventListener("input", function() {
+
+    const msg = document.getElementById("confirm-msg");
+
+    if(this.value===""){
+        msg.innerHTML="";
+        return;
+    }
+
+    if (this.value !== passwordInput.value) {
+        msg.innerHTML = "Passwords do not match";
+        msg.className = "text-danger";
+    } else {
+        msg.innerHTML = "Passwords match";
+        msg.className = "text-success";
+    }
+
+});
+</script>
+<!-- distribution code -->
+<script>
+const distributorInput = document.getElementById("distributorCode");
+const distributorMsg = document.getElementById("distributor-msg");
+
+distributorInput.addEventListener("input", function(){
+
+    const code = this.value.trim();
+
+    if(code === ""){
+        distributorMsg.innerHTML="";
+        return;
+    }
+
+    distributorMsg.innerHTML="Checking...";
+    distributorMsg.className="text-secondary";
+
+    fetch(`/ajax/check-distributor-code/?code=${code}`)
+    .then(res=>res.json())
+    .then(data=>{
+
+        if(!data.exists){
+            distributorMsg.innerHTML="Distributor code not found";
+            distributorMsg.className="text-danger";
+        }else{
+            distributorMsg.innerHTML="Valid distributor code";
+            distributorMsg.className="text-success";
+        }
+
+    });
+
+});
+</script>
+
+<!-- DROPDOWN SCRIPT -->
+<script>
+const registerBtn = document.getElementById("registerBtn");
+const registerMenu = document.getElementById("registerMenu");
+
+registerBtn.addEventListener("click", function(e){
+    e.stopPropagation();
+    registerMenu.classList.toggle("show");
+});
+
+document.addEventListener("click", function(){
+    registerMenu.classList.remove("show");
+});
+</script>
+</body>
+</html>

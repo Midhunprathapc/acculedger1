@@ -1,0 +1,1 @@
+from acculedger.wsgi import application

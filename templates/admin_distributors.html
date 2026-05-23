@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Distributors | AccuLedger Admin</title>
+
+<style>
+*{
+    box-sizing:border-box;
+    font-family:"Segoe UI",Tahoma,sans-serif;
+}
+
+body{
+    margin:0;
+    background:#f5f8ff;
+}
+
+/* ===== TOP BAR ===== */
+.topbar{
+    height:64px;
+    background:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 28px;
+    border-bottom:1px solid #e5e7eb;
+}
+
+.brand{
+    font-size:22px;
+    font-weight:700;
+    color:#0d6efd;
+}
+
+.top-actions{
+    display:flex;
+    align-items:center;
+    gap:16px;
+    font-size:14px;
+}
+
+.top-actions span{
+    font-weight:600;
+    color:#495057;
+}
+
+.top-actions a{
+    background:#0d6efd;
+    color:#fff;
+    padding:8px 14px;
+    border-radius:6px;
+    text-decoration:none;
+    font-weight:600;
+}
+
+/* ===== LAYOUT ===== */
+.wrapper{
+    display:flex;
+    min-height:calc(100vh - 64px);
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar{
+    width:250px;
+    background:linear-gradient(180deg,#0d6efd,#084298);
+}
+
+.sidebar a{
+    display:block;
+    padding:14px 26px;
+    color:#fff;
+    text-decoration:none;
+    font-weight:500;
+}
+
+.sidebar a:hover,
+.sidebar a.active{
+    background:rgba(255,255,255,0.22);
+}
+
+/* ===== MAIN ===== */
+.main{
+    flex-grow:1;
+    padding:40px;
+    animation:fadeIn .35s ease;
+}
+
+@keyframes fadeIn{
+    from{opacity:0;transform:translateY(10px)}
+    to{opacity:1;transform:translateY(0)}
+}
+
+h2{
+    margin-bottom:6px;
+}
+
+.sub{
+    color:#6c757d;
+    margin-bottom:30px;
+}
+
+/* ===== CARDS ===== */
+.card-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:25px;
+    margin-bottom:35px;
+}
+
+.card{
+    background:#fff;
+    padding:28px;
+    border-radius:14px;
+    box-shadow:0 12px 28px rgba(0,0,0,.08);
+    cursor:pointer;
+    transition:.25s;
+}
+
+.card:hover{
+    transform:translateY(-6px);
+}
+
+.card h3{
+    color:#0d6efd;
+    margin-top:0;
+}
+
+/* ===== TABLE WRAPPER ===== */
+.table-card{
+    background:#fff;
+    border-radius:14px;
+    box-shadow:0 10px 28px rgba(0,0,0,.08);
+    padding:20px;
+    margin-bottom:40px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th,td{
+    padding:12px 14px;
+    border-bottom:1px solid #e9ecef;
+    font-size:14px;
+}
+
+th{
+    background:#f1f5ff;
+    color:#0d6efd;
+    font-weight:600;
+}
+
+tr:last-child td{
+    border-bottom:none;
+}
+
+/* ===== BADGES & ACTIONS ===== */
+.badge{
+    padding:5px 10px;
+    border-radius:20px;
+    font-size:12px;
+    font-weight:600;
+}
+
+.badge.green{background:#e6f7ec;color:#198754}
+.badge.red{background:#fdecea;color:#dc3545}
+
+.action{
+    font-weight:600;
+    text-decoration:none;
+    margin-right:10px;
+}
+
+.action.accept{color:#198754}
+.action.reject{color:#dc3545}
+.action.cancel{color:#dc3545}
+.action.activate{color:#198754}
+
+/* ===== TOGGLE ===== */
+.hidden{display:none}
+th, td{
+    text-align:left;
+    vertical-align:middle;
+}
+/* message */
+.msg {
+    position: relative;
+    padding:12px 40px 12px 14px;
+    border-radius:8px;
+    margin-bottom:15px;
+    font-weight:600;
+}
+
+.msg.error {background:#ffe5e5;color:#b02a37;}
+.msg.success {background:#e7f7ee;color:#0f5132;}
+
+.close-msg{
+    position:absolute;
+    right:12px;
+    top:8px;
+    cursor:pointer;
+    font-size:18px;
+    font-weight:bold;
+    opacity:0.6;
+}
+
+.close-msg:hover{
+    opacity:1;
+}
+
+/* ================= RESPONSIVE ================= */
+
+/* prevent horizontal scroll globally */
+html,body{
+    max-width:100%;
+    overflow-x:hidden;
+}
+
+/* -------- TABLE SCROLL -------- */
+.table-card{
+    overflow-x:auto;
+}
+
+/* -------- TABLE MOBILE FIX -------- */
+@media(max-width:900px){
+
+/* stack layout */
+.wrapper{
+    flex-direction:column;
+}
+
+/* topbar wrap */
+.topbar{
+    flex-wrap:wrap;
+    height:auto;
+    padding:12px 16px;
+}
+
+/* username shrink */
+.top-actions span{
+    font-size:12px;
+}
+
+/* cards shrink */
+.card-grid{
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+}
+
+}
+
+/* -------- SMALL PHONES -------- */
+@media(max-width:500px){
+
+.brand{
+    font-size:18px;
+}
+
+h2{
+    font-size:20px;
+}
+
+.card{
+    padding:20px;
+}
+
+th,td{
+    font-size:12px;
+    padding:10px;
+}
+table{
+    min-width:600px;
+}
+
+}
+.menu-toggle{
+    display:none;
+    font-size:22px;
+    background:none;
+    border:none;
+    cursor:pointer;
+    color:#0d6efd;
+}
+
+@media (max-width:900px){
+
+    .menu-toggle{
+        display:block;
+    }
+
+    .sidebar{
+        position:fixed;
+        left:-260px;
+        top:64px;
+        height:100%;
+        width:250px;
+        z-index:999;
+        transition:.3s;
+        flex-direction:column;
+    }
+
+    .sidebar.show{
+        left:0;
+    }
+
+    .nav-links{
+        display:block;
+    }
+
+    .nav-links a{
+        display:block;
+        text-align:left;
+        padding:14px 26px;
+        border:none;
+    }
+
+    .main{
+        padding:20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+    <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+    <div class="brand">AccuLedger</div>
+    <div class="top-actions">
+        <span>{{ request.user.username }}</span>
+        <a href="{% url 'logout' %}">Logout</a>
+    </div>
+</div>
+
+<div class="wrapper">
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <a href="{% url 'admin_dashboard' %}">Dashboard</a>
+    <a href="{% url 'admin_distributors' %}" class="active">Distributors</a>
+    <a href="{% url 'admin_companies' %}">Companies</a>
+    <a href="{% url 'admin_payment_terms' %}">Payment Terms</a>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+{% if messages %}
+    {% for message in messages %}
+        <div class="msg {{ message.tags }}">
+            {{ message }}
+            <span class="close-msg" onclick="this.parentElement.remove()">×</span>
+        </div>
+    {% endfor %}
+{% endif %}
+
+
+<h2>Distributors</h2>
+<p class="sub">Manage distributor onboarding and active contracts</p>
+
+<div class="card-grid">
+    <div class="card" onclick="showTable('requests')">
+        <h3>Distributor Requests</h3>
+        <p>Approve or reject new distributor registrations</p>
+    </div>
+
+    <div class="card" onclick="showTable('all')">
+        <h3>All Distributors</h3>
+        <p>View and manage approved distributors</p>
+    </div>
+</div>
+
+<!-- REQUESTS -->
+<div id="requests" class="table-card hidden">
+<h3>Pending Requests</h3>
+<table>
+<thead>
+<tr>
+<th>#</th><th>Name</th><th>Email</th><th>Phone</th>
+<th>Payment Terms</th><th>End Date</th><th>Action</th>
+</tr>
+</thead>
+<tbody>
+{% for user in pending_distributors %}
+<tr>
+<td>{{ forloop.counter }}</td>
+<td>{{ user.first_name }} {{ user.last_name }}</td>
+<td>{{ user.email }}</td>
+<td>{{ user.phone }}</td>
+<td>{{ user.payment_terms }}</td>
+<td>{{ user.contract.end_date }}</td>
+<td>
+<a class="action accept" href="{% url 'accept_distributor' user.id %}">Accept</a>
+<a class="action reject" href="{% url 'reject_distributor' user.id %}">Reject</a>
+</td>
+</tr>
+{% empty %}
+<tr><td colspan="7">No pending requests</td></tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+
+<!-- ALL -->
+<div id="all" class="table-card hidden">
+<h3>All Distributors</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Name</th>
+<th>Email</th>
+<th>Phone</th>
+<th>Status</th>
+<th>Code</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+{% for user in all_distributors %}
+<tr>
+<td>{{ forloop.counter }}</td>
+<td>{{ user.first_name }} {{ user.last_name }}</td>
+<td>{{ user.email }}</td>
+<td>{{ user.phone }}</td>
+
+<td>
+{% if user.status == "APPROVED" %}
+<span class="badge green">Approved</span>
+{% else %}
+<span class="badge red">Cancelled</span>
+{% endif %}
+</td>
+
+<td>
+{% if user.distributor_code %}
+<span class="badge green">{{ user.distributor_code }}</span>
+{% else %}
+<a class="action" href="{% url 'generate_distributor_code' user.id %}">Generate</a>
+{% endif %}
+</td>
+
+<td>
+{% if user.status == "APPROVED" %}
+<a class="action cancel" href="{% url 'toggle_distributor' user.id %}">Cancel</a>
+{% else %}
+<a class="action activate" href="{% url 'toggle_distributor' user.id %}">Activate</a>
+{% endif %}
+</td>
+</tr>
+{% empty %}
+<tr><td colspan="7">No distributors</td></tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+
+</div>
+</div>
+
+<script>
+function showTable(id){
+    document.getElementById('requests').classList.add('hidden');
+    document.getElementById('all').classList.add('hidden');
+    document.getElementById(id).classList.remove('hidden');
+}
+</script>
+<script>
+function toggleSidebar(){
+    document.querySelector(".sidebar").classList.toggle("show");
+}
+
+document.addEventListener("click", function(e){
+    const sidebar = document.querySelector(".sidebar");
+    const btn = document.querySelector(".menu-toggle");
+
+    if(!sidebar.contains(e.target) && !btn.contains(e.target)){
+        sidebar.classList.remove("show");
+    }
+});
+</script>
+</body>
+</html>

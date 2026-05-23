@@ -1,0 +1,449 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AccuLedger | Smart Accounting</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+<style>
+:root{
+    --primary:#0d6efd;
+    --primary-soft:#eaf1ff;
+    --text:#1f2d3d;
+    --muted:#5b6b82;
+}
+
+/* RESET */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Inter,Segoe UI,Tahoma,sans-serif;
+}
+
+body{
+    background:#fff;
+    color:var(--text);
+    line-height:1.65;
+}
+
+/* ================= NAVBAR ================= */
+.navbar{
+    position:fixed;
+    top:0;
+    width:100%;
+    padding:18px 60px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:rgba(255,255,255,.9);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid #e6ecff;
+    z-index:100;
+}
+
+.navbar h2{
+    color:var(--primary);
+    font-weight:700;
+}
+
+.nav-links{
+    display:flex;
+    align-items:center;
+    gap:25px;
+}
+
+.navbar a{
+    text-decoration:none;
+    color:var(--text);
+    font-weight:600;
+}
+
+/* ================= DROPDOWN ================= */
+.register-dropdown{position:relative;}
+
+.register-menu{
+    position:absolute;
+    top:140%;
+    right:0;
+    background:#fff;
+    min-width:190px;
+    border-radius:12px;
+    box-shadow:0 20px 40px rgba(0,0,0,.15);
+    opacity:0;
+    transform:translateY(10px);
+    pointer-events:none;
+    transition:.25s;
+}
+
+.register-menu.show{
+    opacity:1;
+    transform:translateY(0);
+    pointer-events:auto;
+}
+
+.register-menu a{
+    display:block;
+    padding:14px 16px;
+}
+
+.register-menu a:hover{
+    background:#eef4ff;
+    color:var(--primary);
+}
+
+/* ================= HERO ================= */
+.hero{
+    min-height:100vh;
+    background:
+        linear-gradient(rgba(2,100,248,.85),rgba(149,184,236,.55)),
+        url("https://images.unsplash.com/photo-1554224155-6726b3ff858f");
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    align-items:center;
+    padding:180px 60px 120px;
+    color:#fff;
+}
+
+.hero-inner{max-width:1100px;}
+
+.hero h1{
+    font-size:56px;
+    line-height:1.15;
+    margin-bottom:24px;
+}
+
+.hero p{
+    font-size:18px;
+    max-width:540px;
+    opacity:.95;
+}
+
+.hero a{
+    display:inline-block;
+    margin-top:40px;
+    padding:15px 40px;
+    background:#fff;
+    color:var(--primary);
+    border-radius:10px;
+    font-weight:700;
+    text-decoration:none;
+}
+
+/* ================= SECTIONS ================= */
+.section{padding:120px 60px;}
+
+.section-inner{
+    max-width:1100px;
+    margin:auto;
+}
+
+/* IMAGE SECTION */
+.image-section{
+    background:
+        linear-gradient(rgba(255,255,255,.93),rgba(169,211,247,.93)),
+        url("{% static 'images/acc1.jpg' %}");
+    background-size:cover;
+    background-position:center;
+}
+
+/* SPLIT GRID */
+.split{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:80px;
+    align-items:center;
+}
+
+.split h2{
+    font-size:40px;
+    margin-bottom:20px;
+}
+
+.split p{color:var(--muted);}
+
+/* FEATURE CARD */
+.feature-list{
+    background:#fff;
+    padding:40px;
+    border-radius:18px;
+    box-shadow:0 30px 70px rgba(0,0,0,.1);
+}
+
+.feature-list p{
+    padding:14px 0;
+    border-bottom:1px solid #eef2ff;
+}
+
+/* BLUE SECTION */
+.blue{
+    background:linear-gradient(rgba(2,100,248,.85),rgba(97,157,246,.55));
+    color:#fff;
+}
+
+.blue p{color:#dbe6ff;}
+
+/* ROLES */
+.role{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    margin-bottom:18px;
+    font-weight:600;
+}
+
+.role i{
+    background:#fff;
+    color:var(--primary);
+    padding:10px;
+    border-radius:10px;
+}
+
+/* WHY ICON */
+.why-icon{
+    font-size:48px;
+    color:var(--primary);
+    margin-bottom:14px;
+}
+
+/* ================= CTA ================= */
+.cta{
+    background:linear-gradient(135deg,#056bef,#1d67d6);
+    color:#fff;
+    text-align:center;
+    border-radius:20px;
+    padding:70px 40px;
+    max-width:900px;
+    margin:100px auto;
+    box-shadow:0 35px 80px rgba(0,0,0,.18);
+    position:relative;
+    overflow:hidden;
+}
+
+.cta::before,
+.cta::after{
+    content:"";
+    position:absolute;
+    border-radius:50%;
+    background:rgba(255,255,255,.07);
+}
+
+.cta::before{
+    width:300px;height:300px;top:-120px;left:-120px;
+}
+.cta::after{
+    width:260px;height:260px;bottom:-120px;right:-120px;
+}
+
+.cta h2{
+    font-size:42px;
+    margin-bottom:14px;
+    font-weight:800;
+}
+
+.cta p{
+    color:#e4edff;
+    margin-bottom:25px;
+}
+
+.cta a{
+    display:inline-block;
+    padding:16px 48px;
+    background:#fff;
+    color:#0d6efd;
+    font-weight:700;
+    border-radius:12px;
+    text-decoration:none;
+    transition:.25s;
+}
+
+.cta a:hover{
+    transform:translateY(-3px);
+    box-shadow:0 15px 35px rgba(0,0,0,.2);
+}
+
+/* FOOTER */
+footer{
+    background:#0d6efd;
+    color:#fff;
+    text-align:center;
+    padding:28px;
+    font-size:14px;
+}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width:900px){
+
+.navbar{padding:15px 25px;}
+
+.hero{
+padding:140px 25px 100px;
+text-align:center;
+}
+
+.hero h1{font-size:42px;}
+
+.section{padding:90px 25px;}
+
+.split{
+grid-template-columns:1fr;
+gap:50px;
+}
+
+.feature-list{padding:28px;}
+}
+
+/* MOBILE */
+@media(max-width:700px){
+
+.navbar{
+flex-wrap:wrap;
+padding:15px 20px;
+}
+
+.nav-links{
+width:100%;
+justify-content:center;
+margin-top:12px;
+}
+
+.nav-links a{
+padding:8px 18px;
+background:#eef3ff;
+border-radius:8px;
+}
+
+/* center dropdown */
+.register-menu{
+right:50%;
+transform:translateX(50%) translateY(10px);
+}
+
+.register-menu.show{
+transform:translateX(50%) translateY(0);
+}
+}
+
+@media(max-width:600px){
+
+.hero h1{font-size:34px;}
+
+.cta{
+padding:55px 20px;
+}
+
+.cta h2{font-size:28px;}
+}
+
+</style>
+
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <h2>AccuLedger</h2>
+
+    <div class="nav-links">
+        <a href="">Home</a>
+        <a href="{% url 'loginpage' %}">Login</a>
+
+        <div class="register-dropdown">
+            <a href="javascript:void(0)" id="registerBtn">Register ▾</a>
+            <div class="register-menu" id="registerMenu">
+                <a href="{% url 'distributor_register' %}">Distributor</a>
+                <a href="{% url 'company_register' %}">Company</a>
+                <a href="{% url 'staff_register' %}">Staff</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-inner">
+        <h1>Smart accounting<br>for modern businesses</h1>
+        <p>
+            AccuLedger helps distributors, companies and staff
+            manage GST-ready ledgers with clarity, security and control.
+        </p>
+        <a href="{% url 'loginpage' %}">Login</a>
+    </div>
+</section>
+
+<!-- WHY -->
+<section class="section image-section">
+    <div class="section-inner split">
+        <div>
+            <div class="why-icon">
+                <i class="bi bi-bar-chart-line-fill"></i>
+            </div>
+            <h2>Why AccuLedger?</h2>
+            <p>
+                Built for Indian accounting workflows that demand
+                accuracy, approvals and audit-ready data.
+            </p>
+        </div>
+        <div class="feature-list">
+            <p>✔ Accurate & auditable ledgers</p>
+            <p>✔ Role-based access control</p>
+            <p>✔ GST-compliant workflows</p>
+            <p>✔ Secure approval system</p>
+        </div>
+    </div>
+</section>
+
+<!-- ROLES -->
+<section class="section blue">
+    <div class="section-inner split">
+        <div>
+            <h2>Designed for every role</h2>
+            <p>Clear responsibilities with full control.</p>
+        </div>
+        <div>
+            <div class="role"><i class="bi bi-diagram-3"></i> Distributors manage companies</div>
+            <div class="role"><i class="bi bi-building"></i> Companies manage finance</div>
+            <div class="role"><i class="bi bi-person-badge"></i> Staff work with approval</div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="section">
+    <div class="cta">
+        <div style="font-size:50px;margin-bottom:15px;">
+            <i class="bi bi-rocket-takeoff-fill"></i>
+        </div>
+        <h2>Start Accounting Smarter Today</h2>
+        <p>Join AccuLedger and manage finances with clarity, compliance and confidence.</p>
+        <a href="{% url 'company_register' %}">Create Your Account</a>
+    </div>
+</section>
+
+<!-- footer -->
+<footer>
+    © 2026 AccuLedger · Accurate Books. Clear Decisions.
+</footer>
+
+<!-- DROPDOWN SCRIPT -->
+<script>
+const registerBtn = document.getElementById("registerBtn");
+const registerMenu = document.getElementById("registerMenu");
+
+registerBtn.addEventListener("click", function(e){
+    e.stopPropagation();
+    registerMenu.classList.toggle("show");
+});
+
+document.addEventListener("click", function(){
+    registerMenu.classList.remove("show");
+});
+</script>
+
+</body>
+</html>

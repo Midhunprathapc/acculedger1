@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Company Dashboard | AccuLedger</title>
+
+<style>
+*{box-sizing:border-box;font-family:"Segoe UI",Tahoma,sans-serif;}
+body{margin:0;background:#f5f8ff;}
+html, body {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+/* TOPBAR */
+.topbar{
+height:64px;
+background:white;
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:0 28px;
+border-bottom:1px solid #e5e7eb;
+position:sticky;
+top:0;
+z-index:100;
+}
+
+.brand{
+font-size:22px;
+font-weight:700;
+color:#0d6efd;
+}
+
+.top-actions{
+display:flex;
+align-items:center;
+gap:18px;
+}
+
+.top-actions a{
+padding:8px 14px;
+background:#0d6efd;
+color:white;
+border-radius:6px;
+text-decoration:none;
+font-weight:600;
+font-size:13px;
+}
+
+/* LAYOUT */
+.wrapper{
+display:flex;
+min-height:calc(100vh - 64px);
+}
+
+/* SIDEBAR */
+.sidebar{
+width:250px;
+background:linear-gradient(180deg,#0d6efd,#084298);
+color:white;
+display:flex;
+flex-direction:column;
+}
+
+.nav-links{
+padding:20px 0;
+}
+
+.nav-links a{
+display:block;
+padding:14px 26px;
+color:white;
+text-decoration:none;
+transition:.2s;
+}
+
+.nav-links a:hover{
+background:rgba(255,255,255,.18);
+padding-left:32px;
+}
+
+.nav-links a.active{
+background:rgba(255,255,255,.25);
+font-weight:600;
+}
+
+/* MAIN */
+.main{
+flex-grow:1;
+padding:40px;
+}
+
+.page-title{
+font-size:26px;
+margin-bottom:6px;
+}
+
+.page-sub{
+color:#6c757d;
+margin-bottom:30px;
+font-size:14px;
+}
+
+.card-box {
+background: white;
+padding: 25px;
+border-radius: 14px;
+box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+margin-bottom: 25px;
+}
+
+.card-box h4 {
+font-weight: 700;
+border-bottom: 2px solid #0d6efd;
+padding-bottom: 6px;
+margin-bottom: 15px;
+}
+
+/* CARDS */
+.card-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:24px;
+margin-bottom:30px;
+}
+
+.stat-card{
+background:white;
+border-radius:14px;
+padding:28px;
+box-shadow:0 12px 30px rgba(0,0,0,0.08);
+cursor:pointer;
+transition:.2s;
+}
+
+.stat-card:hover{
+transform:translateY(-4px);
+}
+
+.stat-card.active{
+border:2px solid #0d6efd;
+}
+
+.stat-card h3{
+margin:0;
+color:#0d6efd;
+}
+
+.stat-card span{
+font-size:14px;
+color:#6c757d;
+}
+
+/* SECTION */
+.section{
+background:white;
+border-radius:14px;
+padding:26px;
+margin-bottom:40px;
+box-shadow:0 12px 30px rgba(0,0,0,0.08);
+}
+
+.section h3{
+margin-top:0;
+color:#0d6efd;
+}
+
+/* TABLE */
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:16px;
+}
+
+th,td{
+padding:12px;
+border-bottom:1px solid #e5e7eb;
+text-align:left;
+}
+
+th{
+background:#0d6efd;
+color:white;
+}
+
+tr:hover{
+background:#f2f7ff;
+}
+
+/* BUTTONS */
+.btn{
+padding:6px 12px;
+border-radius:6px;
+text-decoration:none;
+font-size:13px;
+font-weight:600;
+}
+
+.btn-success{background:#198754;color:white;}
+.btn-danger{background:#dc3545;color:white;}
+.btn-warning{background:#ffc107;color:black;}
+
+.badge{
+background:#198754;
+color:white;
+padding:5px 10px;
+border-radius:20px;
+font-size:12px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 992px) {
+    .wrapper {
+        flex-direction: column;
+    }
+    .sidebar {
+        width: 100%;
+        flex-direction: row;
+        overflow-x: auto;
+        padding: 0;
+    }
+    .nav-links {
+        display: flex;
+        width: max-content;
+        gap: 10px;
+        padding: 0;
+    }
+    .nav-links a {
+        flex: none;
+        text-align: center;
+        padding: 12px 16px;
+    }
+    .main {
+        padding: 20px;
+    }
+    .card-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+    table {
+        display: block;
+        width: 100%;
+        overflow-x: auto;
+    }
+}
+@media (max-width: 1024px) {
+    .wrapper {
+        flex-direction: column;
+        width: 100%;          /* full width */
+        overflow-x: hidden;   /* prevent horizontal scroll */
+    }
+
+    .sidebar {
+        width: 100%;          /* sidebar full width */
+        flex-direction: row;
+        overflow-x: auto;     /* horizontal scroll for links if too many */
+    }
+
+    .nav-links {
+        display: flex;
+        padding: 0;
+    }
+
+    .nav-links a {
+        flex: 1;
+        text-align: center;
+        padding: 12px;
+        white-space: nowrap;   /* prevents breaking text */
+    }
+
+    .main {
+        padding: 20px;
+        width: 100%;           /* important */
+    }
+
+    .card-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+    }
+}
+.menu-toggle{
+    display:none;
+    font-size:22px;
+    background:none;
+    border:none;
+    cursor:pointer;
+    color:#0d6efd;
+}
+
+@media (max-width:900px){
+
+    .menu-toggle{
+        display:block;
+    }
+
+    .sidebar{
+        position:fixed;
+        left:-260px;
+        top:64px;
+        height:100%;
+        width:250px;
+        z-index:999;
+        transition:.3s;
+        flex-direction:column;
+    }
+
+    .sidebar.show{
+        left:0;
+    }
+
+    .nav-links{
+        display:block;
+    }
+
+    .nav-links a{
+        display:block;
+        text-align:left;
+        padding:14px 26px;
+        border:none;
+    }
+
+    .main{
+        padding:20px;
+    }
+}
+/* message */
+.msg {
+    position: relative;
+    padding:12px 40px 12px 14px;
+    border-radius:8px;
+    margin-bottom:15px;
+    font-weight:600;
+}
+
+.msg.error {background:#ffe5e5;color:#b02a37;}
+.msg.success {background:#e7f7ee;color:#0f5132;}
+
+.close-msg{
+    position:absolute;
+    right:12px;
+    top:8px;
+    cursor:pointer;
+    font-size:18px;
+    font-weight:bold;
+    opacity:0.6;
+}
+
+.close-msg:hover{
+    opacity:1;
+}
+
+</style>
+</head>
+
+<body>
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+     <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+    <div class="brand">AccuLedger</div>
+
+    <div class="top-actions">
+      <span>{{ request.user.first_name }} {{ request.user.last_name }}</span>
+      <a href="{% url 'logout' %}">Logout</a>
+    </div>
+  </div>
+
+  <div class="wrapper">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+      <div class="nav-links">
+        <a href="{% url 'company_dashboard' %}" class="active">Dashboard</a>
+        <a href="#" onclick="showStaffMenu(); closeSidebar(); return false;">Staff Management</a>
+
+      </div>
+    </div>
+
+    <!-- MAIN -->
+    <div class="main">
+{% if messages %}
+    {% for message in messages %}
+        <div class="msg {{ message.tags }}">
+            {{ message }}
+            <span class="close-msg" onclick="this.parentElement.remove()">×</span>
+        </div>
+    {% endfor %}
+{% endif %}
+
+      <h2 class="page-title">Company Dashboard</h2>
+      <p class="page-sub">Manage your staff approvals and activity</p>
+
+      <!-- COMPANY CODE -->
+      <div class="card-box">
+        <h4>Company Registration Code</h4>
+        {% if request.user.company_code %}
+            <div class="alert alert-success">
+                <strong>{{ request.user.company_code }}</strong>
+                <p class="mb-0">Share this code with staffs during registration</p>
+            </div>
+        {% else %}
+            <div class="alert alert-warning">Code not assigned yet. Please contact admin.</div>
+        {% endif %}
+      </div>
+
+      <!-- STAFF MENU CARDS -->
+      <div id="staffMenu" style="display:none;">
+        <div class="card-grid">
+
+          <div class="stat-card" onclick="openSection('pendingSection',this)">
+            <h3>Staff Requests</h3>
+            <p>Approve or reject new staff registrations</p>
+          </div>
+
+          <div class="stat-card" onclick="openSection('approvedSection',this)">
+            <h3>Approved Staffs</h3>
+            <p>View and manage approved staff</p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- PENDING STAFF -->
+      <div id="pendingSection" style="display:none;">
+        <div class="section">
+          <h3>Pending Staff Requests</h3>
+
+          {% if pending_staffs %}
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Phone</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for staff in pending_staffs %}
+                <tr>
+                  <td>{{ forloop.counter }}</td>
+                  <td>{{ staff.first_name }} {{ staff.last_name }}</td>
+                  <td>{{ staff.email }}</td>
+                  <td>{{ staff.phone }}</td>
+                  <td>
+                    <a href="{% url 'approve_staff' staff.id %}" class="btn btn-success">Approve</a>
+                    <a href="{% url 'reject_staff' staff.id %}" class="btn btn-danger">Reject</a>
+                  </td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          {% else %}
+            <p>No pending staff requests</p>
+          {% endif %}
+
+        </div>
+      </div>
+
+      <!-- APPROVED STAFF -->
+      <div id="approvedSection" style="display:none;">
+        <div class="section">
+          <h3>Approved Staffs</h3>
+
+          {% if approved_staffs %}
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Phone</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for staff in approved_staffs %}
+                <tr>
+                  <td>{{ forloop.counter }}</td>
+                  <td>{{ staff.first_name }} {{ staff.last_name }}</td>
+                  <td>{{ staff.email }}</td>
+                  <td>{{ staff.phone }}</td>
+                  <!-- <td><span class="badge">Active</span></td> -->
+                  <td>
+                    {% if staff.status == "APPROVED" %}
+                    <span class="badge bg-success">Active</span>
+                    {% elif staff.status == "BLOCKED" %}
+                    <span class="badge bg-warning">Blocked</span>
+                    {% endif %}
+                  </td>
+                  <td>
+                    {% if staff.status == "APPROVED" %}
+                      <a href="{% url 'toggle_staff' staff.id %}" class="btn btn-warning"
+                        onclick="return confirm('Block this staff?');">Block</a>
+                    {% else %}
+                      <a href="{% url 'toggle_staff' staff.id %}" class="btn btn-success"
+                        onclick="return confirm('Activate this staff?');">Activate</a>
+                    {% endif %}
+                  </td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          {% else %}
+            <p>No approved staffs yet</p>
+          {% endif %}
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+<script>
+function showStaffMenu(){
+document.getElementById("staffMenu").style.display="block";
+document.getElementById("pendingSection").style.display="none";
+document.getElementById("approvedSection").style.display="none";
+}
+
+function openSection(id,card){
+document.getElementById("pendingSection").style.display="none";
+document.getElementById("approvedSection").style.display="none";
+
+document.getElementById(id).style.display="block";
+
+document.querySelectorAll(".stat-card").forEach(c=>c.classList.remove("active"));
+card.classList.add("active");
+}
+</script>
+<script>
+function toggleSidebar(){
+    document.querySelector(".sidebar").classList.toggle("show");
+}
+document.querySelectorAll(".nav-links a").forEach(link=>{
+    link.addEventListener("click", ()=>{
+        document.querySelector(".sidebar").classList.remove("show");
+    });
+});
+document.addEventListener("click", function(e){
+    const sidebar = document.querySelector(".sidebar");
+    const btn = document.querySelector(".menu-toggle");
+
+    if(!sidebar.contains(e.target) && !btn.contains(e.target)){
+        sidebar.classList.remove("show");
+    }
+});
+
+</script>
+</body>
+</html>
